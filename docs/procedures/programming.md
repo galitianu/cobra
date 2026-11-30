@@ -30,7 +30,7 @@ minipro -p AT28C16@DIP24 -y -o vcc=4.5 -m image.bin           # verify at 4.5 V 
 | AT28C16 #1 | was COPY (exact РФ5 image); **now `diag04_ramtest_ram_first`** (2026-11-05) |
 | AT28C16 #2 | `diag01_border` |
 | AT28C16 #3 | `boot80k_rf5_fix0` (`LD A,83h`), **the boot ROM this board needs** |
-| AT28C16 #4 | `diag03_ramtest` |
+| AT28C16 #4 | was `diag03_ramtest`; **now `diag05_ramloop`** (2026-11-30) |
 
 All images are in `rom/`; any chip can be rewritten in seconds.
 

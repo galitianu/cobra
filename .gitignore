@@ -24,3 +24,6 @@ references/ldtlb-blog/
 rom/reference/*
 !rom/reference/MANIFEST.md
 !rom/reference/fetch.sh
+
+# Local secrets (OBS websocket password etc.)
+.env*

@@ -7,7 +7,8 @@
 | CoBra mainboard | revision, 64K or 80K, and floppy fitted: **unknown** | the patient |
 | Home-made PSU | built a few years ago by the owner from an old **Baby AT PC power supply**, wired to a DIN plug for the CoBra power connector. Worked back then. AT PSUs give +5, +12, −5 and −12 V. The plug wiring needs checking against J9 | power |
 | Multimeter | owner's | static voltages, continuity, resistance |
-| Cheap Chinese LCD with composite input | fed from CoBra J1 pin 7 (composite), J1 pin 2 GND | display. **Later: a USB capture card**, so the agent can see the screen too |
+| Cheap Chinese LCD with composite input | fed from CoBra J1 pin 7 (composite), J1 pin 2 GND | display |
+| Composite USB capture stick "AV TO USB2.0" (MacroSilicon, 534d:0021) | via OBS + WebSocket (`tools/obs/`) | the agent sees the screen; loses signal intermittently with the CoBra's sync |
 | Rigol DS1054Z | upgraded, reports **DS1104Z** (100 MHz), FW 00.04.05.SP2, USB to the Mac | main measuring tool, 4 analog channels |
 | XGecu T48 | FW 00.1.03, driven by `minipro` 0.7.4 | read/program/verify ROMs |
 | К573РФ5 | original boot EPROM, 80K boot variant, healthy | keep as the known reference, **do not erase yet** |

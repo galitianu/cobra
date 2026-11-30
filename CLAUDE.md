@@ -37,6 +37,7 @@ You are the **lead technician** on repairing a CoBra mainboard, a Romanian 1980s
 - **Python:** `uv` everywhere. `tools/pyproject.toml` provides z80, numpy, pyserial and matplotlib (`cd tools && uv run …`). System python3 is 3.9; don't use it for new code.
 - **Programmer:** `minipro` (T48, firmware 00.1.03, which minipro calls "incomplete support"; reads are fine). See [docs/procedures/programming.md](docs/procedures/programming.md).
 - **Scope:** Rigol DS1054Z upgraded to 100 MHz (reports DS1104Z), over USB. MCP server `rigol` in `.mcp.json` with `send_raw` enabled. Only one client can use the USB connection at a time.
+- **Screen capture:** composite stick "AV TO USB2.0" (534d:0021) inside **OBS**; this session can't open cameras directly (macOS permission). `cd tools && uv run python obs/grab.py [--record 75 | --burst N gap | name]` talks to OBS over WebSocket (password in git-ignored `.env.obs`); `uv run python obs/decode_border.py VIDEO` decodes border codes and diag03/04 fail reports.
 - **Pico:** MicroPython via `mpremote` (`~/.local/bin/mpremote`), `picotool` for flashing UF2s. The planned logic analyser is gusmanb/logicanalyzer and needs a CD74HC4050 level-shifting front end. **RP2040 pins are not 5 V tolerant.**
 
 ## Working rules

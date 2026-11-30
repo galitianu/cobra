@@ -4,7 +4,7 @@ Work through the phases in order. Each phase has a clear exit test. Don't skip a
 
 ## Status
 
-- **Current phase:** 4 (RAM and video). **2026-11-30: root-cause candidate found: the 4164 bank CAS3 is driven by a diode-AND + weak pull-up (low 0.8–1.0 V, ~0.8 µs rise). Fix: 74LS11 + 33 Ω driving CAS3.** **Paused 2026-11-05**; see journal "Next, when we resume".
+- **Current phase:** 4 (RAM and video). **2026-11-30: root-cause candidate found: the 4164 bank CAS3 is driven by a diode-AND + weak pull-up (low 0.8–1.0 V, ~0.8 µs rise). Fix: replace the 80K-mod diode-AND gates with real gates (74HCT21/11/08). See `docs/fix_80k_diode_gates.md`.** **Paused 2026-11-05**; see journal "Next, when we resume".
 - **Fitted:** 136 pF (2 × 68 pF) U36/3 → GND, 2026-11-05. The startup map now appears to hold, but the RAM test still ends with an impossible report (corrupted execution under heavy RAM activity). Phases 0–2 basics done 2026-11-05: PSU OK (−5 V high but unused by DRAM), CPU clock/reset/control OK, CPU running, video alive (rolls vertically).
 - **Board config:** original ITCI PCB 921442431 Rev A, 64K/80K-modified: 8× MMN4164 (bank 3) + 8× КР565РУ6 (video bank 1), **single +5 V DRAM**; MMN 80CPU; КР580ВВ55А; BASIC = 8× MMN2616; no FDC. Details in [board.md](board.md).
 - **Ruled out:** boot EPROM contents (РФ5 reads stable and is a valid 80K boot)

@@ -54,7 +54,7 @@ Optional. It can be a remote host for the scope and Pico, play `.tap` audio into
 
 | Priority | Part | Qty | For |
 |---|---|---|---|
-| 1 | **74LS11** (or 74ALS11/74HCT11) + **33 Ω** resistors + 14-pin DIP socket | 1 + 5 + 1 | proper CAS3 driver for the 4164 bank (replaces the diode-AND behaviour) |
+| 1 | **74HCT21**, **74HCT11**, **74HCT08** (or the LS versions) + 3× 14-pin DIP sockets + small strip board | 1 each | replace the 80K-mod diode-AND gates (CAS 64K, NCS1, DS1 8212, AV13); see `docs/fix_80k_diode_gates.md` |
 | 1 | **IC test clips**: DIP-40 (Z80/8255), DIP-16 and DIP-14 | 1 each | probes clip on securely; no more slipping off chip legs |
 | 1 | **Mini-grabber probe tips / micro hooks** for the scope probes | 4 | same |
 | 1 | **CD74HC4050** (DIP-16) | 4 | 24-channel Pico logic analyser front end (5 V → 3.3 V); needed to see the whole data/address bus during the RAM-corruption hunt |

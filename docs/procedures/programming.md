@@ -28,7 +28,7 @@ minipro -p AT28C16@DIP24 -y -o vcc=4.5 -m image.bin           # verify at 4.5 V 
 | Chip | Content |
 |---|---|
 | AT28C16 #1 | was COPY (exact РФ5 image); **now `diag04_ramtest_ram_first`** (2026-11-05) |
-| AT28C16 #2 | was `diag01_border`; **now `diag06_vramloop`** (2026-11-30) |
+| AT28C16 #2 | was `diag01_border`, then `diag06_vramloop`; **now `diag07_ram1loop`** (2026-12-01) |
 | AT28C16 #3 | `boot80k_rf5_fix0` (`LD A,83h`), **the boot ROM this board needs** |
 | AT28C16 #4 | was `diag03_ramtest`; **now `diag05_ramloop`** (2026-11-30) |
 

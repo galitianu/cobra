@@ -23,7 +23,7 @@ Status: **planned, not done.** Background: `docs/fix_80k_diode_gates.md`, journa
 CAS3 = AND(/CS0, /CS2, /CS3, RAM1). The 7411 output has a proper TTL low (~0.1–0.2 V) and an active fast rise (~10–20 ns through 100 Ω into the 8 DRAM inputs).
 
 - The **diodes and the reddish pull-up stay** on CAS3. With identical logic the diodes never conduct against the gate (a diode conducts only when its /CS is low, which is exactly when the gate is low too). Nothing to desolder there.
-- **The one change to existing wiring:** the 7403 pin 3 connection to CAS3 must be **broken**, so that output feeds the 7411 instead of fighting it. **2026-12-01 (owner, continuity beeper): point A (7403 pin 3) has continuity to U43 pin 15 (CAS3 net), but not via a dedicated wire.** The physical path (daughterboard trace + which yellow wire) is **still to be found**. Fallback that works regardless of the path: **lift 7403 pin 3** (desolder it and bend it up) and wire the lifted leg to 7411 pin 4. First check that pin 3's pad feeds nothing else on the daughterboard.
+- **The one change to existing wiring:** the 7403 pin 3 connection to CAS3 must be **broken**, so that output feeds the 7411 instead of fighting it. **2026-12-01 (owner, continuity beeper): point A (7403 pin 3) has continuity to U43 pin 15 (CAS3 net), but not via a dedicated wire.** **Path found (owner): a yellow wire from daughterboard 7403 pin 3 to the pin-15 pad of the empty DRAM footprint**, a pad on the CAS3 net that links by trace to the 4164s' pin 15. **Break the link by unsoldering that wire at the empty-footprint pad.** The wire stays on 7403 pin 3 and its free end becomes the RAM1 input (7411 pin 4). Check afterwards: point A must no longer beep to U43 pin 15.
 
 ## 7411 pinout (top view, notch left)
 
@@ -43,11 +43,11 @@ Piggyback the 7411 on **U54** (the 7400 directly below U55, which has the same p
 
 ## Steps (one change at a time, PSU off and DIN unplugged for all soldering)
 
-1. Find the physical path from 7403 pin 3 to CAS3: beep point A against each yellow-wire end on the daughterboard. If one carries it, unsolder that wire at one end. Otherwise lift 7403 pin 3.
+1. ~~Find the path~~ Done: yellow wire, 7403 pin 3 → empty-footprint pin-15 pad (CAS3 net).
 2. Logic-test the 7411 (both stash 7411s already PASS).
 3. Fit the 7411 piggyback; wire pins 1, 2, 13, 3–12 link, 5–14, the spare inputs.
-4. Break the 7403 pin 3 → CAS3 path (see step 1); wire the 7403 pin 3 side to **7411 pin 4**; pull-up 1k–4k7 from 7411 pin 4 to pin 14.
-5. 100 Ω + wire from 7411 pin 6 to CAS3 (e.g. U43 pin 15).
+4. Unsolder that yellow wire **at the empty-footprint pad**. Beep-check that A is now isolated from U43 pin 15. Solder the wire's free end (extend if needed) to **7411 pin 4**. Pull-up 1k–4k7 from 7411 pin 4 to pin 14.
+5. 100 Ω + wire from 7411 pin 6 to CAS3: **the now-free empty-footprint pin-15 pad** (convenient, on the CAS3 net) or U43 pin 15.
 6. Inspect for bridges, power on, scope CAS3: expect a low ≤ 0.2 V and a fast rise.
 7. RAMLOOP → expect a **white** border. RAM1LOOP → still white. Then RAMFIRST, then the FIX0 boot.
 
